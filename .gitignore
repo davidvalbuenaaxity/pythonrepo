@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# virtual environments
+.venv
+
+# IDE
+.vscode
+.idea
+
+# pytest
+.pytest_cache
+
+# poetry
+poetry.lock
