@@ -40,6 +40,16 @@ def count_by_country(users):
     return result
 
 
+def add_status(users):
+    result = []
+
+    for user in users:
+        user["is_adult"] = True
+        result.append(user)
+
+    return result
+
+
 def main():
     file_path = "data/users.json"
 
@@ -50,10 +60,12 @@ def main():
 
     adults = filter_adults(users)
 
+    adults_with_status = add_status(adults)
+
     stats = count_by_country(adults)
 
     print("Usuarios adultos:")
-    print(adults)
+    print(adults_with_status)
 
     print("\nUsuarios por país:")
     print(stats)
