@@ -1,0 +1,25 @@
+[project]
+name = "lab_07_api"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "David Valbuena",email = "david.valbuena@axity.com"}
+]
+requires-python = ">=3.12"
+dependencies = [
+    "httpx (>=0.28.1,<0.29.0)"
+]
+packages = [{ include = "lab_07_api", from = "src" }]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "black (>=26.3.0,<27.0.0)",
+    "isort (>=8.0.1,<9.0.0)",
+    "ruff (>=0.15.5,<0.16.0)",
+    "mypy (>=1.19.1,<2.0.0)"
+]
