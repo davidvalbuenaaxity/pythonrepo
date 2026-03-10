@@ -12,7 +12,7 @@ class Order:
     price: float
 
     @property
-    def total(self):
+    def total(self) -> float:
         return self.quantity * self.price
 
 
@@ -31,7 +31,7 @@ class OrderOut(BaseModel):
     total: float
 
 
-def to_order_out(order: Order):
+def to_order_out(order: Order) -> OrderOut:
 
     return OrderOut(
         product=order.product,
@@ -41,7 +41,7 @@ def to_order_out(order: Order):
     )
 
 
-def main():
+def main() -> None:
 
     order_in = OrderIn(product="Laptop", quantity=2, price=1000)
 

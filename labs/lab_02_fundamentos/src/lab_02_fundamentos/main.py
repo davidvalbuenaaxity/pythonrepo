@@ -1,10 +1,10 @@
 import json
 
 
-def load_users(file_path):
+def load_users(file_path: str) -> list[dict]:
     try:
         with open(file_path, "r", encoding="utf-8") as file:
-            data = json.load(file)
+            data: list[dict] = json.load(file)
             return data
 
     except FileNotFoundError:
@@ -16,8 +16,8 @@ def load_users(file_path):
         return []
 
 
-def filter_adults(users):
-    adults = []
+def filter_adults(users: list[dict]) -> list[dict]:
+    adults: list[dict] = []
 
     for user in users:
         if user["age"] >= 18:
@@ -26,11 +26,11 @@ def filter_adults(users):
     return adults
 
 
-def count_by_country(users):
-    result = {}
+def count_by_country(users: list[dict]) -> dict[str, int]:
+    result: dict[str, int] = {}
 
     for user in users:
-        country = user["country"]
+        country: str = user["country"]
 
         if country not in result:
             result[country] = 1
@@ -40,8 +40,8 @@ def count_by_country(users):
     return result
 
 
-def add_status(users):
-    result = []
+def add_status(users: list[dict]) -> list[dict]:
+    result: list[dict] = []
 
     for user in users:
         user["is_adult"] = True
@@ -50,8 +50,8 @@ def add_status(users):
     return result
 
 
-def main():
-    file_path = "data/users.json"
+def main() -> None:
+    file_path: str = "data/users.json"
 
     users = load_users(file_path)
 

@@ -1,15 +1,16 @@
 import time
 from contextlib import contextmanager
+from typing import Any, Callable, Iterator
 
 
-def batch_generator(data, size):
+def batch_generator(data: list[int], size: int) -> Iterator[list[int]]:
 
     for i in range(0, len(data), size):
         yield data[i : i + size]
 
 
 @contextmanager
-def timer():
+def timer() -> Iterator[None]:
 
     start = time.time()
 
@@ -20,11 +21,11 @@ def timer():
     print("Tiempo:", round(end - start, 2), "segundos")
 
 
-def retry(max_attempts=3):
+def retry(max_attempts: int = 3) -> Callable:
 
-    def decorator(func):
+    def decorator(func: Callable) -> Callable:
 
-        def wrapper(*args, **kwargs):
+        def wrapper(*args: Any, **kwargs: Any) -> Any:
 
             for attempt in range(max_attempts):
 
@@ -45,16 +46,16 @@ def retry(max_attempts=3):
 
 
 @retry(3)
-def unstable_function():
+def unstable_function() -> None:
 
     print("Ejecutando función")
 
     raise ValueError("Error simulado")
 
 
-def main():
+def main() -> None:
 
-    data = [1, 2, 3, 4, 5, 6]
+    data: list[int] = [1, 2, 3, 4, 5, 6]
 
     print("Generador por lotes")
 
