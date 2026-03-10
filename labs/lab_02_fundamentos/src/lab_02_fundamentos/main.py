@@ -1,7 +1,7 @@
 import json
 
 
-def load_users(file_path: str):
+def load_users(file_path):
     try:
         with open(file_path, "r", encoding="utf-8") as file:
             data = json.load(file)
